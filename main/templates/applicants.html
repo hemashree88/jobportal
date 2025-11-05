@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Applicants</title>
+</head>
+<body style="font-family:Arial, sans-serif; background:#fff0f3; color:#4a4e69; margin:0; padding:20px;">
+
+  <h2 style="text-align:center; font-size:1.8em;">All Applicants</h2>
+  <div style="max-width:600px; margin:0 auto;">
+    {% for app in applications %}
+      <div style="background:white; border-left:6px solid #9a8c98; padding:15px; margin:15px 0; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+        <h4 style="margin:0;">{{ app.name }} <span style="font-size:0.9em; color:#6d6875;">({{ app.email }})</span></h4>
+        <p style="margin:5px 0;">Applied for: <b>{{ app.job.title }}</b></p>
+        <p style="margin-top:5px;">{{ app.resume }}</p>
+      </div>
+    {% empty %}
+      <p style="text-align:center;">No applicants yet.</p>
+    {% endfor %}
+  </div>
+
+</body>
+</html>

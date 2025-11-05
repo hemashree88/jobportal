@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Listings</title>
+</head>
+<body style="font-family:Arial, sans-serif; background:#edf6f9; color:#1d3557; margin:0; padding:20px;">
+
+  <h2 style="text-align:center; font-size:1.8em; margin-bottom:20px;">Available Job Openings</h2>
+
+  <div style="background:#fff; max-width:500px; margin:0 auto; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1); padding:20px;">
+    <h3 style="text-align:center;">Add New Job</h3>
+    <form method="POST">
+      {% csrf_token %}
+      <p><input name="title" placeholder="Job Title" style="width:100%; padding:10px; border-radius:5px; border:1px solid #ccc;"></p>
+      <p><input name="company" placeholder="Company Name" style="width:100%; padding:10px; border-radius:5px; border:1px solid #ccc;"></p>
+      <p><input name="description" placeholder="Short Description" style="width:100%; padding:10px; border-radius:5px; border:1px solid #ccc;"></p>
+      <p><input name="location" placeholder="Location" style="width:100%; padding:10px; border-radius:5px; border:1px solid #ccc;"></p>
+      <button type="submit" style="width:100%; padding:12px; background:#457b9d; color:white; border:none; border-radius:6px; font-size:1em;">Add Job</button>
+    </form>
+  </div>
+
+  <h3 style="margin-top:40px; text-align:center;">Current Listings</h3>
+  <div style="max-width:600px; margin:0 auto;">
+    {% for job in jobs %}
+      <div style="background:white; border-left:6px solid #457b9d; padding:15px; margin:15px 0; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+        <h4 style="margin:0 0 5px; font-size:1.2em;">{{ job.title }}</h4>
+        <p style="margin:5px 0;">Company: <b>{{ job.company }}</b></p>
+        <p style="margin:5px 0;">Location: {{ job.location }}</p>
+        <p style="margin:5px 0;">{{ job.description }}</p>
+        <a href="/apply/{{ job.id }}/" style="display:inline-block; margin-top:10px; background:#1d3557; color:white; padding:8px 16px; border-radius:6px; text-decoration:none;">Apply Now</a>
+      </div>
+    {% empty %}
+      <p style="text-align:center;">No jobs yet. Add a new one above.</p>
+    {% endfor %}
+  </div>
+
+</body>
+</html>
